@@ -1,4 +1,4 @@
-# DXF & DWG Engineering Viewer (v5.10.5)
+# DXF & DWG Engineering Viewer (v5.10.6)
 
 純瀏覽器端執行的 CAD 工程檢視與 PCB 佈局評估工具，支援直接開啟 `.dxf` 與 `.dwg` 檔案，無需安裝 AutoCAD、ODA 或其他桌面端轉檔軟體。
 
@@ -12,6 +12,7 @@
 ### 1. 檔案解析與單位換算
 * **格式支援**：支援 ASCII DXF（含 `dxf-parser` 與 `LWPOLYLINE`/`POLYLINE` 備援解析）及 DWG（透過 `@mlightcad/libredwg-web` WASM 引擎）。
 * **圖塊展開**：支援 `BLOCK` / `INSERT` 遞迴展開與 Group Code `39` 圖層厚度讀取。
+* **佈局還原（Round-Trip）**：匯出 DXF 時會將 PCB 板厚、顏色、不透明度、Keep-out Margin 及外殼腔體厚度寫入 `BOARD_META` 圖層，重新導入時自動還原設定值。
 * **多單位切換**：支援 `mm`、`in`、`mil`、`cm` 即時換算與顯示。
 * **雙語介面**：支援 **繁體中文** 與 **English** 即時切換，內建雙語操作說明視窗（`❓ 操作說明`）。
 
@@ -38,7 +39,7 @@
   | 格式 | 說明 |
   | :--- | :--- |
   | **STP 3D (`.stp`)** | 匯出 AP214 BREP 3D 實體模型（PCB、外殼、導熱墊與零件長方體）。 |
-  | **DXF (`.dxf`)** | 匯出 AC1015 ASCII DXF，依 TOP / BOTTOM 與圖元類型自動分層。 |
+  | **DXF (`.dxf`)** | 匯出 AC1015 ASCII DXF，依 TOP / BOTTOM 與圖元類型自動分層，並透過 `BOARD_META` 保留 PCB／外殼參數。 |
   | **PNG (`.png`)** | 匯出透明去背圖檔（`ALL` / `TOP` / `BOTTOM` 共 3 張）。 |
   | **PDF (`.pdf`)** | 匯出 A4 橫向 3 頁工程圖（`ALL` / `TOP` / `BOTTOM`）。 |
   | **PPTX (`.pptx`)** | 匯出 A3 橫向（420 × 297 mm）1:1 比例簡報，保留獨立可編輯圖層。 |
